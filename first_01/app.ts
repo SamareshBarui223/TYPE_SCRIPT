@@ -1,23 +1,51 @@
-//number, string, boolean
-function add(num1: number, num2: number, printResult: boolean, someText: string){
-    // if(typeof num1 === "number" && typeof num2 === "number"){
-    //     return num1+num2;
-    // }else{
-    //     return num1 + num2
-    // }
-    if(printResult){
-        console.log(`${someText} ${num1+num2}`)
-    }else{
-          return num1 + num2; 
-    }
-   
+// //Object, Array, Tuple, Enum
+// const person: {
+//     firstName: string;
+//     age: number;
+//     skilles: string[];
+// }={
+//     firstName: "patel",
+//     age: 21,
+//     skilles:["Reactjs", "Nodejs"]
+// }
+
+// let fovoriteLanguage: string[];
+// fovoriteLanguage = ["Hindi","English"];
+
+// let fovoriteLanguage2: any[]; //
+// fovoriteLanguage2 = ["Hindi","English", true, 21];
+
+//console.log(person);
+
+//! Tuple
+
+// const person : {
+//     name: string;
+//     age : number;
+//      skills: string[],
+//      product: [number, string] //fixed array of two types -> 
+
+// }={
+//     name:"Patel",
+//     age: 21,
+//     skills:["React","Node"],
+//     product:[10, "Mackbook M2"]
+// }
+
+enum Role {ADMIN, AUTHOR, READ_USER_ONLY};
+
+const person = {
+    name : "patel",
+    age : 21,
+    skilles : ["React","Node"],
+    product: [10, "Mackbook Air M2"],
+    role: Role.ADMIN
+}
+if(person.role === Role.AUTHOR){
+    console.log("Author")
 }
 
-const n1 = 20;
-const n2 = 30;
+if(person.role === Role.AUTHOR){
+    console.log("Admin")
+}
 
-const printResult = true;
-const someText = "Sum of two number "
-
-const ans = add(n1, n2, printResult, someText);
-console.log(ans)
