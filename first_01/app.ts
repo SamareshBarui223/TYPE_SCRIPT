@@ -1,51 +1,19 @@
-// //Object, Array, Tuple, Enum
-// const person: {
-//     firstName: string;
-//     age: number;
-//     skilles: string[];
-// }={
-//     firstName: "patel",
-//     age: 21,
-//     skilles:["Reactjs", "Nodejs"]
-// }
-
-// let fovoriteLanguage: string[];
-// fovoriteLanguage = ["Hindi","English"];
-
-// let fovoriteLanguage2: any[]; //
-// fovoriteLanguage2 = ["Hindi","English", true, 21];
-
-//console.log(person);
-
-//! Tuple
-
-// const person : {
-//     name: string;
-//     age : number;
-//      skills: string[],
-//      product: [number, string] //fixed array of two types -> 
-
-// }={
-//     name:"Patel",
-//     age: 21,
-//     skills:["React","Node"],
-//     product:[10, "Mackbook M2"]
-// }
-
-enum Role {ADMIN, AUTHOR, READ_USER_ONLY};
-
-const person = {
-    name : "patel",
-    age : 21,
-    skilles : ["React","Node"],
-    product: [10, "Mackbook Air M2"],
-    role: Role.ADMIN
-}
-if(person.role === Role.AUTHOR){
-    console.log("Author")
+//UNION || in Typescript
+function combine(num1 : number| string,  num2 : number | string, coversionType : "as-number" | "as-string"){
+    let res;
+    if(typeof num1 === "number" && typeof num2 === "number"){
+        res = num1 + num2;
+    }else{
+        res = num1.toString() + num2.toString();
+    }
+    
+    return res;
 }
 
-if(person.role === Role.AUTHOR){
-    console.log("Admin")
-}
+const sum = combine(10, 20, "as-number");
+const sum2 = combine(10, 50, "as-number")
+const combinedName = combine("Patel","MernStack", "as-string");
+console.log(sum, combinedName)
 
+
+//Literal type
